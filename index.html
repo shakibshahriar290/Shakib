@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Shakib Shahriar • AI & Web Portfolio</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---------- GLOBAL DESIGN SYSTEM (EASY TO EDIT) ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #0b0c10;
+      --bg-darker: #050607;
+      --surface: #1a1e24;
+      --primary: #00f0ff;
+      --primary-glow: rgba(0, 240, 255, 0.6);
+      --secondary: #ff4d6d;
+      --text-light: #e3eaf0;
+      --text-muted: #9aa7b5;
+      --font-main: 'Inter', sans-serif;
+      --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --section-padding: 5rem 2rem;
+      --border-glow: 0 0 10px var(--primary-glow);
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* animated gradient orb background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -30%;
+      left: -20%;
+      width: 140%;
+      height: 140%;
+      background: radial-gradient(circle at 30% 40%, rgba(0, 240, 255, 0.15) 0%, transparent 40%),
+                  radial-gradient(circle at 80% 70%, rgba(255, 77, 109, 0.12) 0%, transparent 40%),
+                  repeating-linear-gradient(45deg, rgba(0,240,255,0.02) 0px, rgba(0,240,255,0.02) 2px, transparent 2px, transparent 8px);
+      z-index: -2;
+      animation: floatOrb 30s infinite alternate ease-in-out;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-5%, -5%) scale(1.05); }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ----- glass navigation ----- */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(5, 6, 7, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+      z-index: 100;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+      transition: var(--transition);
+    }
+    .logo:hover {
+      filter: drop-shadow(0 0 10px var(--primary));
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      position: relative;
+      padding: 0.4rem 0;
+      transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width var(--transition);
+      border-radius: 2px;
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* sections */
+    section {
+      padding: var(--section-padding);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 2.5rem;
+      background: linear-gradient(145deg, #ffffff, var(--primary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+      position: relative;
+    }
+    .section-title::before {
+      content: attr(data-text);
+      position: absolute;
+      left: -2px;
+      top: -2px;
+      background: linear-gradient(145deg, var(--secondary), var(--primary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0.3;
+      filter: blur(8px);
+      z-index: -1;
+    }
+
+    /* hero area */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+    .hero .greet {
+      font-size: 1.3rem;
+      color: var(--primary);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: fadeSlideIn 0.8s ease;
+    }
+    .hero .name {
+      font-size: 5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      text-shadow: 0 0 20px rgba(0,240,255,0.4);
+      animation: fadeSlideIn 0.8s 0.1s both;
+    }
+    .hero .dynamic-title {
+      font-size: 2.5rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+      animation: fadeSlideIn 0.8s 0.2s both;
+    }
+    #rotating-word {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 700;
+      min-width: 200px;
+      position: relative;
+    }
+    #rotating-word::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 30%;
+      bottom: 5px;
+      left: 0;
+      background: var(--primary-glow);
+      filter: blur(12px);
+      opacity: 0.4;
+      z-index: -1;
+    }
+
+    .hero-desc {
+      max-width: 600px;
+      margin: 1rem 0 2rem;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 1.5rem;
+      animation: fadeSlideIn 0.8s 0.3s both;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1.5rem;
+      animation: fadeSlideIn 0.8s 0.4s both;
+    }
+    .btn {
+      padding: 0.8rem 2.2rem;
+      border: none;
+      font-weight: 600;
+      border-radius: 40px;
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(0,240,255,0.5);
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+      font-size: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #0b0c10;
+      border: none;
+      box-shadow: 0 0 15px var(--primary-glow);
+    }
+    .btn-primary:hover {
+      background: #00d4e0;
+      box-shadow: 0 0 30px var(--primary);
+      transform: scale(1.05);
+    }
+    .btn-outline:hover {
+      background: rgba(0,240,255,0.1);
+      border-color: var(--primary);
+      box-shadow: 0 0 20px var(--primary-glow);
+    }
+
+    @keyframes fadeSlideIn {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* about grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .about-text p {
+      margin-bottom: 1.2rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+    .exp-edu-list {
+      margin: 1.2rem 0 1rem;
+      padding-left: 1.2rem;
+      list-style: none;
+    }
+    .exp-edu-list li {
+      margin-bottom: 0.8rem;
+      display: flex;
+      gap: 0.8rem;
+      align-items: baseline;
+    }
+    .exp-edu-list li i {
+      color: var(--primary);
+      width: 24px;
+      font-size: 1rem;
+      margin-top: 0.2rem;
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.8rem;
+    }
+    .skill-tag {
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0,240,255,0.2);
+      padding: 0.5rem 1.3rem;
+      border-radius: 40px;
+      font-weight: 500;
+      transition: var(--transition);
+      backdrop-filter: blur(4px);
+    }
+    .skill-tag:hover {
+      border-color: var(--primary);
+      box-shadow: 0 0 15px var(--primary-glow);
+      transform: translateY(-3px) scale(1.02);
+      background: rgba(0,240,255,0.15);
+    }
+    .about-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .stat-label {
+      font-weight: 600;
+      color: var(--text-light);
+    }
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 10px;
+      width: 0%;
+      animation: fillProgress 1.5s ease-out forwards;
+      box-shadow: 0 0 8px var(--primary);
+    }
+    @keyframes fillProgress {
+      from { width: 0%; }
+      to { width: var(--target); }
+    }
+
+    /* projects grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .project-card {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 1.8rem 1.5rem;
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255,255,255,0.03);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(45deg, var(--primary), transparent, var(--secondary));
+      border-radius: 26px;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .project-card:hover::before {
+      opacity: 1;
+    }
+    .project-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0,240,255,0.2);
+    }
+    .project-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.2rem;
+      color: var(--primary);
+      filter: drop-shadow(0 0 10px var(--primary));
+    }
+    .project-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .project-desc {
+      color: var(--text-muted);
+      margin: 1rem 0 1.5rem;
+      font-size: 0.95rem;
+    }
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .tech-badge {
+      background: rgba(0,240,255,0.1);
+      border-radius: 30px;
+      padding: 0.2rem 1rem;
+      font-size: 0.8rem;
+      border: 1px solid rgba(0,240,255,0.2);
+    }
+
+    /* contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 1.2rem;
+      padding: 1rem;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(0,240,255,0.1);
+      transition: var(--transition);
+      word-break: break-word;
+    }
+    .contact-item:hover {
+      border-color: var(--primary);
+      box-shadow: 0 0 20px var(--primary-glow);
+      transform: translateX(8px);
+    }
+    .contact-item i {
+      color: var(--primary);
+      width: 40px;
+      text-align: center;
+      font-size: 1.5rem;
+    }
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .form-input, .form-textarea {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(0,240,255,0.2);
+      border-radius: 30px;
+      padding: 1rem 1.5rem;
+      font-size: 1rem;
+      color: white;
+      transition: var(--transition);
+      font-family: var(--font-main);
+    }
+    .form-textarea {
+      border-radius: 30px;
+      resize: vertical;
+    }
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 20px var(--primary-glow);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid rgba(0,240,255,0.1);
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 800px) {
+      .hero .name { font-size: 3rem; }
+      .dynamic-title { font-size: 1.8rem; }
+      .nav-links { gap: 1.2rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .section-title { font-size: 2.4rem; }
+    }
+    @media (max-width: 500px) {
+      nav { flex-direction: column; gap: 0.5rem; }
+      .nav-links { flex-wrap: wrap; justify-content: center; }
+      .contact-item { font-size: 0.9rem; gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">✦ SHAKIB</div>
+    <div class="nav-links">
+      <a href="#home">home</a>
+      <a href="#about">about</a>
+      <a href="#projects">work</a>
+      <a href="#contact">contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION (Shakib Shahriar) -->
+  <section id="home">
+    <div class="hero">
+      <span class="greet">👋 HELLO, I'M</span>
+      <h1 class="name">SHAKIB SHAHRIAR</h1>
+      <div class="dynamic-title">
+        <span>I build</span>
+        <span id="rotating-word">AI solutions</span>
+      </div>
+      <p class="hero-desc">
+        Computer Science & Engineering student • AI enthusiast & full-stack learner. 
+        Experienced in digital marketing, media buying, and creative web projects. 
+        I merge code with strategy to craft smart, human-friendly tools.
+      </p>
+      <div class="cta-buttons">
+        <a href="#projects" class="btn btn-primary">see work</a>
+        <a href="#contact" class="btn btn-outline">let's talk</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT + WORK EXPERIENCE + ACADEMIC (fully integrated from CV) -->
+  <section id="about">
+    <h2 class="section-title" data-text="about">about</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm Shakib Shahriar — a passionate CSE undergraduate with a strong drive for problem-solving, AI scripting, and web innovation. My journey blends technical development with real-world marketing insights, having worked with local clients and currently as a Media Buyer at <strong>Prakritiz</strong>.
+        </p>
+        <p>
+          <strong>💼 Work Experience:</strong><br>
+          • <strong>Media Buyer</strong> @ Prakritiz (July 2025 – Present): Lead paid campaigns, A/B testing, lead generation, ROI optimization.<br>
+          • <strong>Freelance Digital Marketing Executive</strong> (Mar 2025 – June 2025): AI-powered ad creatives, Facebook/IG campaigns for local businesses.
+        </p>
+        <p>
+          <strong>📚 Academic History:</strong><br>
+          • <strong>BSc in Computer Science & Engineering</strong> (2023 – Present) — Ongoing<br>
+          • <strong>Higher Secondary Certificate (HSC)</strong> — GPA 5.00 (2020–2022)
+        </p>
+        <div class="skill-tags">
+          <span class="skill-tag">Python / JavaScript</span>
+          <span class="skill-tag">AI Tools (OpenAI, StableDiffusion)</span>
+          <span class="skill-tag">React / WordPress</span>
+          <span class="skill-tag">Digital Marketing</span>
+          <span class="skill-tag">Media Buying</span>
+          <span class="skill-tag">Problem Solving</span>
+          <span class="skill-tag">UI/UX basics</span>
+          <span class="skill-tag">MongoDB / Node.js</span>
+        </div>
+      </div>
+      <div class="about-stats">
+        <div class="stat-item">
+          <span class="stat-label">Web Development</span>
+          <div class="progress-bar"><div class="progress-fill" style="--target: 88%"></div></div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">AI & Automation</span>
+          <div class="progress-bar"><div class="progress-fill" style="--target: 85%"></div></div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Problem Solving</span>
+          <div class="progress-bar"><div class="progress-fill" style="--target: 90%"></div></div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Digital Marketing / Ads</span>
+          <div class="progress-bar"><div class="progress-fill" style="--target: 87%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION (includes Blood Donation Project as requested) -->
+  <section id="projects">
+    <h2 class="section-title" data-text="projects">featured projects</h2>
+    <div class="projects-grid">
+      
+      <!-- BLOOD DONATION PROJECT (main requested addition) -->
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-droplet"></i></div>
+        <h3 class="project-title">Blood Donation Connect</h3>
+        <p class="project-desc">
+          A full-stack web platform that connects blood donors with urgent requests. 
+          Features real-time donor matching, emergency alerts, request management, and a clean dashboard for hospitals & individuals. 
+          Built to save lives with efficiency and transparency.
+        </p>
+        <div class="project-tech">
+          <span class="tech-badge">React</span>
+          <span class="tech-badge">Node.js</span>
+          <span class="tech-badge">MongoDB</span>
+          <span class="tech-badge">Socket.io</span>
+        </div>
+      </div>
+
+      <!-- AI Script Assistant (from CV) -->
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-robot"></i></div>
+        <h3 class="project-title">AI Script Assistant</h3>
+        <p class="project-desc">
+          AI-based assistant to automate daily workflows, schedule tasks, and generate smart replies. Integrated with LLMs to boost productivity for developers and marketers.
+        </p>
+        <div class="project-tech">
+          <span class="tech-badge">Python</span>
+          <span class="tech-badge">OpenAI API</span>
+          <span class="tech-badge">Flask</span>
+        </div>
+      </div>
+
+      <!-- Code Debugging Tool -->
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-bug"></i></div>
+        <h3 class="project-title">Code Debugging Tool</h3>
+        <p class="project-desc">
+          Static analysis utility that detects beginner-level programming errors (syntax, logic) and suggests fixes. A learning companion for new coders.
+        </p>
+        <div class="project-tech">
+          <span class="tech-badge">JavaScript</span>
+          <span class="tech-badge">AST Parser</span>
+          <span class="tech-badge">Node</span>
+        </div>
+      </div>
+
+      <!-- AI Ad Design Suite -->
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+        <h3 class="project-title">AI Ad Design Suite</h3>
+        <p class="project-desc">
+          Generative AI tool for crafting ad creatives, copywriting variations, and A/B testing recommendations. Optimized for social media campaigns and marketing workflows.
+        </p>
+        <div class="project-tech">
+          <span class="tech-badge">Python</span>
+          <span class="tech-badge">Stable Diffusion</span>
+          <span class="tech-badge">GPT-4</span>
+        </div>
+      </div>
+    </div>
+    <!-- extra note: WordPress website & more projects available on request -->
+  </section>
+
+  <!-- CONTACT SECTION (personal details from CV) -->
+  <section id="contact">
+    <h2 class="section-title" data-text="contact">contact</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <span>shskib098@gmail.com</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone-alt"></i>
+          <span>+880 1747470941</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Sonadanga, Khulna-9100, Bangladesh</span>
+        </div>
+        <div class="contact-item">
+          <i class="fab fa-github"></i>
+          <span>github.com/shakib-cse</span>
+        </div>
+      </div>
+      <div class="contact-form">
+        <input type="text" placeholder="your name" class="form-input">
+        <input type="email" placeholder="email address" class="form-input">
+        <textarea rows="4" placeholder="message / collaboration idea" class="form-textarea"></textarea>
+        <button class="btn btn-primary" style="width: fit-content;">send message</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Shakib Shahriar — AI-driven creativity & code. Built with ⚡️ and ✦.</p>
+  </footer>
+
+  <script>
+    (function() {
+      // Rotating words (dynamic)
+      const words = ["AI solutions", "creative code", "blood donation tech", "smart campaigns", "web magic"];
+      const el = document.getElementById('rotating-word');
+      if (el) {
+        let idx = 0;
+        setInterval(() => {
+          idx = (idx + 1) % words.length;
+          el.style.opacity = '0';
+          setTimeout(() => {
+            el.textContent = words[idx];
+            el.style.transition = 'opacity 0.3s';
+            el.style.opacity = '1';
+          }, 150);
+        }, 2300);
+      }
+
+      // Progress bar animation on scroll (re-trigger)
+      const progressBars = document.querySelectorAll('.progress-fill');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const bar = entry.target;
+            bar.style.animation = 'none';
+            bar.offsetHeight;
+            bar.style.animation = 'fillProgress 1.5s ease-out forwards';
+          }
+        });
+      }, { threshold: 0.3 });
+      progressBars.forEach(bar => observer.observe(bar));
+
+      // ensure custom properties for progress work
+      const style = document.createElement('style');
+      style.textContent = `
+        .progress-fill {
+          width: 0%;
+          animation: fillProgress 1.5s ease-out forwards;
+        }
+        @keyframes fillProgress {
+          from { width: 0%; }
+          to { width: var(--target); }
+        }
+      `;
+      document.head.appendChild(style);
+    })();
+  </script>
+</body>
+</html>
